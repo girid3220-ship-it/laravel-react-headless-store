@@ -1,6 +1,13 @@
+import { handleDemoApi } from "./demoApi";
+
 const API_BASE = import.meta.env.VITE_API_URL || "/api";
 const TOKEN_KEY = "velostore_sanctum_token";
 const GUEST_CART_KEY = "velostore_guest_cart_token";
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
+
+if (DEMO_MODE && !localStorage.getItem(TOKEN_KEY)) {
+  localStorage.setItem(TOKEN_KEY, "velo-demo-token");
+}
 
 export function getAuthToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -27,6 +34,10 @@ export async function apiFetch<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
+  if (DEMO_MODE) {
+    return handleDemoApi<T>(path, options);
+  }
+
   const authToken = getAuthToken();
   const guestToken = getOrCreateGuestToken();
 

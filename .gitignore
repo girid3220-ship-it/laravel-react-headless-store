@@ -11,3 +11,6 @@ frontend/.env*
 # Logs & OS
 *.log
 .DS_Store
+
+.vercel/
+frontend/.vercel/
